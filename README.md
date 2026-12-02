@@ -15,6 +15,46 @@ You can use this template to create a README.md file for your project. You can
 - Copy the README.md file to your project repository
 - Edit the file to add information about your project
 
+### Repository rulesets
+
+New repositories created from this template inherit the ruleset JSON files,
+but GitHub does not automatically install repository-level branch rulesets.
+A repository administrator should import both files after creating a
+repository and before beginning normal development.
+
+The exports are available in [`.github/rulesets/`](.github/rulesets/):
+
+- [restrict-deletions-force-pushes-on-main](.github/rulesets/restrict-deletions-force-pushes-on-main.json):
+  protects `main` against deletion and force pushes, with no bypass actors.
+- [require-pull-requests-on-main](.github/rulesets/require-pull-requests-on-main.json):
+  requires signed commits and pull request review, including code owner
+  approval, subject to the exported bypass configuration.
+
+To install the rulesets:
+
+1. Download both JSON files from the repository (use the raw file contents).
+2. In the new repository, open **Settings > Rulesets > Rulesets**.
+3. Select **New ruleset > Import a ruleset** and choose the first JSON file.
+4. Review the target branch, rules, bypass actors, and active enforcement
+   status, then select **Create**.
+5. Repeat for the other JSON file.  Confirm both rulesets are active.
+
+The exports retain their original source metadata.  Review the imported
+configuration rather than treating the export identifiers as identifiers in
+the new repository.  Both exports target `refs/heads/main` explicitly.
+If the repository uses another default branch, adjust the target before
+creating the rulesets.  Verify the `CODEOWNERS` entries refer to users or
+teams with the requisite repository access.
+
+The pull request ruleset contains an always-bypass repository role and an
+empty required-status-check list.  Review the bypass assignment and configure
+the repository-specific required checks as appropriate; the export does not
+require any named checks.  The two rulesets are intended to be installed
+together.
+
+For details, see GitHub's
+[import instructions](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository#importing-a-ruleset).
+
 ### Environment Variables
 
 There are three environment variables that need to be set for this project to
