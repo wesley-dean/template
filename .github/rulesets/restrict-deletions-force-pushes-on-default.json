@@ -1,15 +1,12 @@
 {
-  "id": 28602939,
-  "name": "restrict-deletions-force-pushes-on-main",
+  "name": "restrict-deletions-force-pushes-on-default",
   "target": "branch",
-  "source_type": "Repository",
-  "source": "wesley-dean/noctis-lorica",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
       "exclude": [],
       "include": [
-        "refs/heads/main"
+        "~DEFAULT_BRANCH"
       ]
     }
   },

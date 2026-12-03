@@ -1,15 +1,12 @@
 {
-  "id": 28602940,
-  "name": "require-pull-requests-on-main",
+  "name": "require-pull-requests-on-default",
   "target": "branch",
-  "source_type": "Repository",
-  "source": "wesley-dean/noctis-lorica",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
       "exclude": [],
       "include": [
-        "refs/heads/main"
+        "~DEFAULT_BRANCH"
       ]
     }
   },

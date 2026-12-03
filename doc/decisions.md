@@ -10,9 +10,10 @@ See [ADR-000](adr/ADR-000-capability-scope-and-epistemic-honesty.md).
 
 ## ADR-001: Distribute repository rulesets with the template
 
-The template includes the original JSON exports for two complementary
-`main` branch rulesets.  GitHub repository settings are distinct from the
-version-controlled files, so each destination administrator imports and
-verifies the policies.  This avoids embedding a privileged provisioning
-credential in the template while retaining a repeatable configuration.
+The template includes three portable JSON recipes targeting the destination
+repository's default branch without source repository identifiers.
+Administrators install the baseline protections and enable the separate
+test-gate recipe after the expected check is available.  GitHub settings
+remain distinct from the files, and no privileged provisioning credential
+is embedded in the template.
 See [ADR-001](adr/ADR-001-distribute-repository-rulesets.md).
